@@ -1,4 +1,5 @@
-The SourcePawn API allows developers to access effect data such as name, duration, or a custom-defined data section.
+The SourcePawn API allows developers to access effect data such as name, duration, or a custom-defined data section. It
+is the most flexible API for effects, but requires a bit more setup.
 
 The `ChaosEffect` struct is always passed into callbacks as the first parameter. This struct should **not** be modified,
 as changes to it may affect subsequent effect activations.
@@ -25,7 +26,8 @@ Not specifying the effect duration (or setting it to `0`) will create a one-shot
 ```
 
 Then, create a new file for your effect in `scripting/chaos/effects`. Each function name has to be in the format
-of `<effect>_<callback>`, e.g. `ExampleEffect_OnStart`. None of the callbacks are required, so if you only
+of `<effect>_<callback>`, e.g. `ExampleEffect_OnStart`. None of the callbacks are required, so you can choose the ones
+you need.
 
 ```sourcepawn
 #pragma semicolon 1
