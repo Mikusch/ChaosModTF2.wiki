@@ -6,8 +6,10 @@ as changes to it may affect subsequent effect activations.
 To get started, create a config entry in
 the [effect config](https://github.com/Mikusch/ChaosModTF2/blob/master/addons/sourcemod/configs/chaos/effects.cfg), with
 the section name being the unique ID of the effect.
-In addition, each effect requires at least a name and an effect class. The effect class will be used to find your
+In addition, each effect requires at least a `name` and an `effect_class`. The effect class will be used to find your
 effect's callbacks and should be uniquely named. All other keys are optional and will be initialized to a default value.
+
+Not specifying the effect duration (or setting it to `0`) will create a one-shot effect.
 
 ```
 "my_effect"
@@ -23,11 +25,22 @@ effect's callbacks and should be uniquely named. All other keys are optional and
 ```
 
 Then, create a new file for your effect in `scripting/chaos/effects`. Each function name has to be in the format
-of `<effect>_<callback>`, e.g. `ExampleEffect_OnStart`.
+of `<effect>_<callback>`, e.g. `ExampleEffect_OnStart`. None of the callbacks are required, so if you only
 
 ```sourcepawn
 #pragma semicolon 1
 #pragma newdecls required
+
+// Called once on plugin start and config reload
+public bool MyEffect_Initialize(ChaosEffect effect, GameData gameconf)
+{
+    // Returning `false` will make the effect unavailable
+    if (!gameconf)
+        return false;
+
+    // Returning `true` will add the effect to the effects list
+    return true;
+}
 
 // Called once when the effect starts
 public bool MyEffect_OnStart(ChaosEffect effect)
@@ -46,7 +59,7 @@ public void MyEffect_Update(ChaosEffect effect)
     // Your code here
 }
 
-// Called once when the effect ends
+// Called once when the effect ends (except for one-shot effects)
 public void MyEffect_OnEnd(ChaosEffect effect)
 {
     // Your code here
