@@ -1,9 +1,10 @@
+For full context, please
+read [Creating new effects in SourcePawn](https://github.com/Mikusch/ChaosModTF2/wiki/Creating-new-effects-in-SourcePawn)
+first, even if you do not plan on working with it.
+
 The Squirrel API is very similar to the SourcePawn API, but it only has 3 callbacks: `OnStart`, `Update`, and `OnEnd`.
 
-It is not needed to prefix each callback with the effect name, because all functions are put into their own scope.
-The name of this scope can be accessed using the `Chaos_EffectName` variable.
-
-Add your effect to
+As usual, add your effect to
 the [effect config](https://github.com/Mikusch/ChaosModTF2/blob/master/addons/sourcemod/configs/chaos/effects.cfg):
 
 ```
@@ -15,7 +16,9 @@ the [effect config](https://github.com/Mikusch/ChaosModTF2/blob/master/addons/so
 }
 ```
 
-`myeffect.nut`:
+Then, create a new file for your effect in `scripts/vscripts/chaos/effects`. It is not needed to prefix each callback
+with the effect name, because all functions are put into their own scope.
+The name of this scope can be accessed using the `Chaos_EffectName` variable.
 
 ```squirrel
 // Called once when the effect starts
@@ -35,7 +38,7 @@ function ChaosEffect_Update()
     // Your code here
 }
 
-// Called once when the effect ends
+// Called once when the effect ends (except for one-shot effects)
 function ChaosEffect_OnEnd()
 {
     // Your code here
