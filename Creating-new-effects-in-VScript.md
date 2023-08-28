@@ -63,8 +63,4 @@ function Chaos_OnGameEvent_player_spawn(params)
 Chaos_CollectEventCallbacks(this)
 ```
 
-Chaos also offers a `chaos_util.nut` file that can be included in your effect script:
-
-```squirrel
-IncludeScript("chaos_util")
-```
+Chaos also offers a [chaos_util.nut](https://github.com/Mikusch/ChaosModTF2/blob/master/scripts/vscripts/chaos_util.nut) file that is automatically included in every effect.
