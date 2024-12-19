@@ -16,8 +16,7 @@ the [effect config](https://github.com/Mikusch/ChaosModTF2/blob/master/addons/so
 }
 ```
 
-Then, create a new file for your effect in `scripts/vscripts/chaos/effects`. It is not needed to prefix each callback
-with the effect name, because all functions are put into their own scope.
+Then, create a new file for your effect in `scripts/vscripts/chaos/effects`. It is not needed to prefix each callback with the effect name, because all functions are put into their own scope.
 The name of this scope can be accessed using the `Chaos_EffectName` variable.
 
 ```squirrel
@@ -46,21 +45,7 @@ function ChaosEffect_OnEnd()
 ```
 
 You can also hook events in your effect. Chaos has its own implementation of game events to ensure that external scripts
-can not clear the event callbacks:
+can not clear the event callbacks.
+Do **not** call `__CollectGameEventCallbacks` or `ClearGameEventCallbacks` yourself, as the master script handles that for you.
 
-```squirrel
-// The name of the function needs to be `Chaos_OnGameEvent_name`
-function Chaos_OnGameEvent_player_spawn(params)
-{
-    local player = GetPlayerFromUserID(params.userid)
-    if (player == null)
-        return
-
-    // Your code here
-}
-
-// Do not use the base `__CollectEventCallbacks` function
-Chaos_CollectEventCallbacks(this)
-```
-
-Chaos also offers a [chaos_util.nut](https://github.com/Mikusch/ChaosModTF2/blob/master/scripts/vscripts/chaos_util.nut) file that is automatically included in every effect.
+Chaos also offers a [util.nut](https://github.com/Mikusch/ChaosModTF2/blob/master/scripts/vscripts/chaos/util.nut) file that is automatically included in every effect.
